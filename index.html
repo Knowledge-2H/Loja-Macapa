@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verde & Casa Macapá | Plantas, Decoração e Utilidades</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="barra-topo">
+    🌿 Retire grátis na loja (Novo Horizonte, Macapá) ou receba em casa! Frete grátis em Macapá acima de R$ 150,00.
+  </div>
+
+  <header>
+    <div class="container header-inner">
+      <div class="logo-box">
+        <div class="logo-icone">🌿</div>
+        <div>
+          <h1 class="logo-titulo">Verde & Casa</h1>
+          <p class="logo-sub">Novo Horizonte • Macapá/AP</p>
+        </div>
+      </div>
+
+      <button onclick="abrirCarrinho()" class="btn-carrinho">
+        <span>🛒 Carrinho</span>
+        <span id="contador-carrinho" class="badge-contador">0</span>
+      </button>
+    </div>
+
+    <nav>
+      <div id="menu-categorias" class="container menu-categorias"></div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="tag-local">📍 Loja Física no Novo Horizonte • Macapá/AP</span>
+        <h2>Mais vida, verde e praticidade para o seu lar.</h2>
+        <p>
+          Plantas naturais selecionadas, vasos, decoração e utilidades domésticas com retirada rápida na <strong>Av. Lourenço Araújo de Sá, 1852</strong>.
+        </p>
+        <div class="hero-botoes">
+          <a href="#catalogo" class="btn-primario">Explorar Catálogo</a>
+          <a href="https://wa.me" target="_blank" class="btn-secundario">Pedir Foto no WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="card-info-loja">
+        <div class="info-item">
+          <span style="font-size: 22px;">🏪</span>
+          <div>
+            <strong style="color: #2E5A44;">Retire Grátis na Loja</strong>
+            <p style="font-size: 13px; color: #57534E; margin-bottom: 0;">Av. Lourenço Araújo de Sá, 1852 — Novo Horizonte, Macapá/AP</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <span style="font-size: 22px;">⚡</span>
+          <div>
+            <strong style="color: #2E5A44;">Pronto em até 2 horas</strong>
+            <p style="font-size: 13px; color: #57534E; margin-bottom: 0;">Separação expressa em horário comercial ou entrega via motoboy em Macapá.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="catalogo" class="container">
+    <div class="catalogo-topo">
+      <div>
+        <span class="catalogo-sub">Vitrine da Loja</span>
+        <h3 id="titulo-categoria" class="catalogo-titulo">Todos os Produtos</h3>
+      </div>
+      <span id="total-itens" class="contador-itens"></span>
+    </div>
+
+    <div id="grid-produtos" class="grid-produtos"></div>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4>🌿 Verde & Casa Macapá</h4>
+        <p style="color: #A8A29E; margin-bottom: 8px;">Plantas naturais, vasos, decoração e utilidades domésticas para deixar sua casa mais acolhedora.</p>
+        <p><strong>Endereço:</strong> Av. Lourenço Araújo de Sá, 1852 — Novo Horizonte, Macapá/AP, CEP 68909-829</p>
+        <p style="margin-top: 4px;"><strong>CNPJ:</strong> 00.000.000/0001-00</p>
+      </div>
+
+      <div>
+        <h4>Regras de Entrega e Trocas</h4>
+        <ul>
+          <li>• <strong>Plantas Naturais:</strong> Entrega exclusiva em Macapá/AP ou retirada na loja física.</li>
+          <li>• <strong>Decoração e Utilidades:</strong> Envio para Macapá e todo o Brasil.</li>
+          <li>• <strong>Trocas (CDC):</strong> Até 7 dias corridos. Plantas avariadas no transporte são trocadas em até 24h.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Atendimento & Privacidade</h4>
+        <p style="color: #A8A29E;">Seus dados são protegidos conforme a LGPD (Lei nº 13.709/2018) e usados apenas para entrega e emissão de Nota Fiscal.</p>
+        <a href="https://wa.me" target="_blank" class="btn-whats-footer">💬 Falar no WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Carrinho -->
+  <div id="modal-carrinho" class="modal-overlay oculto">
+    <div class="carrinho-painel">
+      <div class="carrinho-topo">
+        <strong>🛒 Seu Carrinho</strong>
+        <button onclick="fecharCarrinho()" class="btn-fechar">&times;</button>
+      </div>
+
+      <div id="lista-carrinho" class="carrinho-lista"></div>
+
+      <div class="carrinho-rodape">
+        <label style="font-size: 12px; font-weight: 700;">Opção de Entrega / Retirada:</label>
+        <select id="tipo-entrega" onchange="atualizarCarrinho()" class="select-frete">
+          <option value="retirada">Retirar na Loja — Novo Horizonte (Grátis • Pronto em 2h)</option>
+          <option value="zona-norte">Entrega Motoboy Macapá — Zona Norte / Novo Horizonte (R$ 10,00)</option>
+          <option value="centro-sul">Entrega Motoboy Macapá — Centro / Zona Sul (R$ 15,00)</option>
+          <option value="fora-macapa">Envio para Outros Municípios / Estados (Correios)</option>
+        </select>
+        <p id="aviso-frete" class="aviso-frete"></p>
+
+        <div class="resumo-linha">
+          <span>Subtotal:</span>
+          <span id="valor-subtotal">R$ 0,00</span>
+        </div>
+        <div class="resumo-linha">
+          <span>Frete:</span>
+          <span id="valor-frete">Grátis</span>
+        </div>
+        <div class="resumo-total">
+          <span>Total:</span>
+          <span id="valor-total">R$ 0,00</span>
+        </div>
+
+        <button id="btn-finalizar" onclick="finalizarPedidoWhatsApp()" class="btn-finalizar">
+          Finalizar Pedido pelo WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="produtos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
